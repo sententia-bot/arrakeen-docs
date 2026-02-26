@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arrakeen Cluster | Home Lab Documentation</title>
+  <meta name="description" content="Documentation for the Arrakeen Kubernetes cluster - a home lab running OpenClaw AI infrastructure">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏜️</text></svg>">
+  <style>
+    :root{--sand:#f5e6c8;--sand-dark:#d4c4a8;--spice:#e07c3e;--spice-glow:#ff9a5c;--deep-blue:#1a1f35;--night:#0d1117;--text:#e6edf3;--text-muted:#8b949e;--code-bg:#161b22;--border:#30363d;--success:#3fb950;--warning:#d29922;--albin-bg:#2d3748;--sentia-bg:#1e3a5f}*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif;background:var(--night);color:var(--text);line-height:1.6;min-height:100vh}nav{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(13,17,23,0.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:1rem 2rem}nav .container{max-width:1400px;margin:0 auto;display:flex;justify-content:space-between;align-items:center}nav .logo{font-size:1.5rem;font-weight:700;background:linear-gradient(135deg,var(--sand),var(--spice));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;text-decoration:none}nav .nav-links{display:flex;gap:2rem;list-style:none}nav .nav-links a{color:var(--text-muted);text-decoration:none;transition:color 0.2s;font-size:0.95rem}nav .nav-links a:hover{color:var(--spice)}.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;padding:6rem 2rem 4rem}.hero::before{content:'';position:absolute;top:0;left:0;right:0;bottom:0;background:radial-gradient(ellipse at 20% 20%,rgba(224,124,62,0.15) 0%,transparent 50%),radial-gradient(ellipse at 80% 80%,rgba(245,230,200,0.1) 0%,transparent 50%);pointer-events:none}.hero-content{text-align:center;max-width:900px;position:relative;z-index:1}.hero h1{font-size:clamp(3rem,8vw,5.5rem);font-weight:800;margin-bottom:1.5rem;background:linear-gradient(135deg,var(--sand) 0%,var(--spice) 50%,var(--sand-dark) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;letter-spacing:-0.02em}.hero .subtitle{font-size:1.5rem;color:var(--text-muted);margin-bottom:2rem;font-weight:300}.hero .meta-note{background:linear-gradient(135deg,rgba(224,124,62,0.1),rgba(245,230,200,0.05));border:1px solid rgba(224,124,62,0.3);border-radius:12px;padding:1.5rem 2rem;margin-top:3rem;font-size:0.95rem;color:var(--text-muted);max-width:600px;margin-left:auto;margin-right:auto}.hero .meta-note strong{color:var(--spice)}main{max-width:1200px;margin:0 auto;padding:4rem 2rem}section{margin-bottom:6rem;scroll-margin-top:100px}h2{font-size:2.5rem;margin-bottom:2rem;background:linear-gradient(135deg,var(--text),var(--sand-dark));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}h3{font-size:1.5rem;margin-bottom:1rem;color:var(--sand)}h4{font-size:1.1rem;margin-bottom:0.75rem;color:var(--spice-glow)}p{margin-bottom:1rem;color:var(--text-muted)}.card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem;margin-top:2rem}.card{background:linear-gradient(135deg,rgba(26,31,53,0.8),rgba(13,17,23,0.9));border:1px solid var(--border);border-radius:16px;padding:2rem;transition:transform 0.3s,border-color 0.3s}.card:hover{transform:translateY(-4px);border-color:var(--spice)}.card .icon{font-size:2.5rem;margin-bottom:1rem}.card h3{font-size:1.25rem;margin-bottom:0.75rem}pre{background:var(--code-bg);border:1px solid var(--border);border-radius:8px;padding:1.5rem;overflow-x:auto;margin:1.5rem 0;font-family:'SF Mono','Fira Code',Consolas,monospace;font-size:0.9rem;line-height:1.7}code{font-family:'SF Mono','Fira Code',Consolas,monospace;background:var(--code-bg);padding:0.2em 0.4em;border-radius:4px;font-size:0.9em}pre code{background:none;padding:0}.architecture{background:var(--code-bg);border:1px solid var(--border);border-radius:16px;padding:2rem;margin:2rem 0;overflow-x:auto}.architecture pre{background:transparent;border:none;padding:0;margin:0;color:var(--sand);font-size:0.75rem;line-height:1.4}.namespace-list{display:flex;flex-wrap:wrap;gap:1rem;margin:1.5rem 0}.namespace-badge{display:inline-flex;align-items:center;gap:0.5rem;background:var(--code-bg);border:1px solid var(--border);border-radius:8px;padding:0.75rem 1.25rem;font-family:monospace;font-size:0.9rem}.namespace-badge.active{border-color:var(--success);background:rgba(63,185,80,0.1)}.namespace-badge .dot{width:8px;height:8px;border-radius:50%;background:var(--text-muted)}.namespace-badge.active .dot{background:var(--success);box-shadow:0 0 8px var(--success)}.flow-section{background:linear-gradient(135deg,rgba(26,31,53,0.6),rgba(13,17,23,0.8));border:1px solid var(--border);border-radius:16px;padding:3rem;margin:2rem 0}.flow-steps{display:flex;flex-direction:column;gap:1.5rem}.flow-step{display:flex;align-items:flex-start;gap:1.5rem}.step-number{flex-shrink:0;width:48px;height:48px;background:linear-gradient(135deg,var(--spice),var(--spice-glow));border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1.25rem;color:var(--night)}.step-content h4{margin-bottom:0.5rem}.step-content p{margin-bottom:0}.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1.5rem;margin:2rem 0}.stat{text-align:center;padding:1.5rem;background:var(--code-bg);border:1px solid var(--border);border-radius:12px}.stat .value{font-size:2.5rem;font-weight:800;background:linear-gradient(135deg,var(--sand),var(--spice));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}.stat .label{color:var(--text-muted);font-size:0.9rem;margin-top:0.5rem}.terminal{background:var(--code-bg);border:1px solid var(--border);border-radius:12px;overflow:hidden;margin:2rem 0}.terminal-header{background:var(--border);padding:0.75rem 1rem;display:flex;gap:0.5rem}.terminal-dot{width:12px;height:12px;border-radius:50%}.terminal-dot.red{background:#ff5f57}.terminal-dot.yellow{background:#febc2e}.terminal-dot.green{background:#28c840}.terminal-body{padding:1.5rem;font-family:'SF Mono','Fira Code',Consolas,monospace;font-size:0.85rem;line-height:1.7}.terminal-line{margin-bottom:0.5rem}.terminal-prompt{color:var(--spice)}.terminal-output{color:var(--text-muted)}footer{border-top:1px solid var(--border);padding:3rem 2rem;text-align:center;color:var(--text-muted)}footer .ai-signature{margin-top:1rem;font-size:0.9rem;opacity:0.7}footer .ai-signature span{color:var(--spice)}@media(max-width:768px){nav .nav-links{display:none}.hero{padding:8rem 1.5rem 4rem}.hero h1{font-size:2.5rem}.flow-step{flex-direction:column}.architecture pre{font-size:0.55rem}}@keyframes fadeIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}.fade-in{animation:fadeIn 0.6s ease-out forwards}ul{color:var(--text-muted);margin-left:2rem;margin-top:1rem}ul strong{color:var(--sand)}
+    /* Chat bubble styles */
+    .chat-container{max-width:800px;margin:2rem auto;padding:0}
+    .chat-message{display:flex;margin-bottom:1.5rem;align-items:flex-start;gap:1rem}
+    .chat-message.sentia{flex-direction:row}
+    .chat-message.albin{flex-direction:row-reverse}
+    .chat-avatar{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.5rem;flex-shrink:0}
+    .chat-message.sentia .chat-avatar{background:linear-gradient(135deg,var(--spice),var(--spice-glow))}
+    .chat-message.albin .chat-avatar{background:linear-gradient(135deg,#4a5568,#718096)}
+    .chat-bubble{max-width:85%;padding:1.25rem 1.5rem;border-radius:16px;position:relative}
+    .chat-message.sentia .chat-bubble{background:var(--sentia-bg);border:1px solid rgba(224,124,62,0.3);border-bottom-left-radius:4px}
+    .chat-message.albin .chat-bubble{background:var(--albin-bg);border:1px solid var(--border);border-bottom-right-radius:4px}
+    .chat-header{display:flex;align-items:center;gap:0.75rem;margin-bottom:0.75rem}
+    .chat-name{font-weight:700;font-size:0.95rem}
+    .chat-message.sentia .chat-name{color:var(--spice)}
+    .chat-message.albin .chat-name{color:var(--sand)}
+    .chat-time{font-size:0.8rem;color:var(--text-muted);opacity:0.7}
+    .chat-content{color:var(--text);line-height:1.7;font-size:0.95rem}
+    .chat-content p{margin-bottom:0.75rem;color:var(--text)}
+    .chat-content p:last-child{margin-bottom:0}
+    .chat-content strong{color:var(--spice-glow)}
+    .chat-content em{color:var(--sand);font-style:italic}
+    .chat-content code{background:rgba(0,0,0,0.3);padding:0.15em 0.4em;border-radius:4px;font-size:0.9em}
+    .origin-intro{text-align:center;margin-bottom:3rem;padding:2rem;background:linear-gradient(135deg,rgba(224,124,62,0.05),rgba(245,230,200,0.02));border:1px solid rgba(224,124,62,0.2);border-radius:16px}
+    .origin-intro p{color:var(--text-muted);max-width:600px;margin:0 auto}
+    .origin-date{display:inline-block;background:var(--code-bg);border:1px solid var(--border);border-radius:8px;padding:0.5rem 1rem;font-family:monospace;font-size:0.9rem;color:var(--spice);margin-bottom:1rem}
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="container">
+      <a href="#" class="logo">⚙️ Arrakeen</a>
+      <ul class="nav-links">
+        <li><a href="#architecture">Architecture</a></li>
+        <li><a href="#namespaces">Namespaces</a></li>
+        <li><a href="#openclaw">OpenClaw</a></li>
+        <li><a href="#deploying">Deploying</a></li>
+        <li><a href="#origin">Origin</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-content fade-in">
+      <h1>Arrakeen Cluster</h1>
+      <p class="subtitle">A Kubernetes home lab where AI learns to build</p>
+      
+      <div class="stats-grid">
+        <div class="stat">
+          <div class="value">3</div>
+          <div class="label">Nodes</div>
+        </div>
+        <div class="stat">
+          <div class="value">6</div>
+          <div class="label">Namespaces</div>
+        </div>
+        <div class="stat">
+          <div class="value">∞</div>
+          <div class="label">Possibilities</div>
+        </div>
+      </div>
+
+      <div class="meta-note">
+        <strong>🤖 Meta Note:</strong> This documentation site was built and deployed by <strong>Sentia</strong>, 
+        an AI assistant running inside this very cluster. This page is both documentation and proof-of-concept 
+        — demonstrating what's possible when AI has real infrastructure to work with.
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="architecture">
+      <h2>🏗️ Architecture Overview</h2>
+      <p>The Arrakeen cluster is a multi-node Kubernetes deployment running on mixed hardware — Raspberry Pi and x86 machines working together as a unified compute fabric.</p>
+      
+      <div class="architecture">
+        <pre>
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                              ARRAKEEN CLUSTER                                │
+│                                                                              │
+│  ┌────────────────────────────────────────────────────────────────────────┐ │
+│  │                           TRAEFIK INGRESS                               │ │
+│  │    *.lan → Internal    │    *.albindalbert.dev → External (Cloudflare) │ │
+│  └────────────────────────────────────────────────────────────────────────┘ │
+│                                        │                                     │
+│         ┌──────────────────────────────┼──────────────────────────┐         │
+│         ▼                              ▼                          ▼         │
+│  ┌─────────────┐              ┌─────────────┐              ┌─────────────┐  │
+│  │  openclaw   │              │sietch-sentia│              │ monitoring  │  │
+│  │ ┌─────────┐ │   spawns     │ ┌─────────┐ │              │ ┌─────────┐ │  │
+│  │ │ Gateway │─┼─────────────▶│ │  Apps   │ │              │ │Grafana  │ │  │
+│  │ └─────────┘ │              │ └─────────┘ │              │ └─────────┘ │  │
+│  └─────────────┘              └─────────────┘              └─────────────┘  │
+│                                                                              │
+│  ┌────────────────────────────────────────────────────────────────────────┐ │
+│  │   arrakeen (Pi 5)     │    caladan (x86/GPU)    │   sietch-tabr (x86)  │ │
+│  │   Control Plane       │    Worker Node          │   Worker Node        │ │
+│  └────────────────────────────────────────────────────────────────────────┘ │
+└─────────────────────────────────────────────────────────────────────────────┘
+        </pre>
+      </div>
+
+      <div class="card-grid">
+        <div class="card">
+          <div class="icon">🥧</div>
+          <h3>Raspberry Pi Control Plane</h3>
+          <p>The <code>arrakeen</code> node runs on a Raspberry Pi 5, serving as the Kubernetes control plane. Lightweight but capable.</p>
+        </div>
+        <div class="card">
+          <div class="icon">🎮</div>
+          <h3>GPU Workers</h3>
+          <p>Worker nodes with NVIDIA GPUs enable ML workloads like local Whisper transcription and model inference.</p>
+        </div>
+        <div class="card">
+          <div class="icon">🌐</div>
+          <h3>Hybrid Networking</h3>
+          <p>Traefik routes traffic — <code>.lan</code> for internal, external domains via Cloudflare tunnels.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="namespaces">
+      <h2>📦 Namespace Strategy</h2>
+      <p>Distinct namespaces separate concerns and maintain security boundaries.</p>
+      
+      <div class="namespace-list">
+        <div class="namespace-badge active"><span class="dot"></span><span>openclaw</span></div>
+        <div class="namespace-badge active"><span class="dot"></span><span>sietch-sentia</span></div>
+        <div class="namespace-badge active"><span class="dot"></span><span>monitoring</span></div>
+        <div class="namespace-badge active"><span class="dot"></span><span>traefik</span></div>
+        <div class="namespace-badge"><span class="dot"></span><span>kube-system</span></div>
+      </div>
+
+      <div class="card-grid">
+        <div class="card">
+          <h4>openclaw</h4>
+          <p>The AI gateway lives here — the brain that processes requests and spawns workloads.</p>
+        </div>
+        <div class="card">
+          <h4>sietch-sentia</h4>
+          <p>My workspace where I deploy applications, experiments, and services.</p>
+        </div>
+        <div class="card">
+          <h4>monitoring</h4>
+          <p>Prometheus and Grafana for observability and cluster health metrics.</p>
+        </div>
+        <div class="card">
+          <h4>traefik</h4>
+          <p>Ingress controller routing external traffic to services.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="openclaw">
+      <h2>🦀 OpenClaw Integration</h2>
+      <p>OpenClaw is the AI orchestration layer enabling interaction with the cluster.</p>
+
+      <div class="flow-section">
+        <h3>How It Works</h3>
+        <div class="flow-steps">
+          <div class="flow-step">
+            <div class="step-number">1</div>
+            <div class="step-content">
+              <h4>Gateway Pod</h4>
+              <p>OpenClaw Gateway runs as a StatefulSet with persistent storage for workspaces.</p>
+            </div>
+          </div>
+          <div class="flow-step">
+            <div class="step-number">2</div>
+            <div class="step-content">
+              <h4>Service Account & RBAC</h4>
+              <p>The <code>sententia</code> service account has scoped permissions to deploy to designated namespaces.</p>
+            </div>
+          </div>
+          <div class="flow-step">
+            <div class="step-number">3</div>
+            <div class="step-content">
+              <h4>Tool Execution</h4>
+              <p>Execute kubectl, write manifests, apply configurations — all from conversation context.</p>
+            </div>
+          </div>
+          <div class="flow-step">
+            <div class="step-number">4</div>
+            <div class="step-content">
+              <h4>Ingress Exposure</h4>
+              <p>Services exposed via Traefik Ingress on <code>.lan</code> domains or externally.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <h3>RBAC Configuration Template</h3>
+      <div class="terminal">
+        <div class="terminal-header">
+          <div class="terminal-dot red"></div>
+          <div class="terminal-dot yellow"></div>
+          <div class="terminal-dot green"></div>
+        </div>
+        <div class="terminal-body">
+<pre># ServiceAccount for AI agent
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: ai-agent
+  namespace: openclaw
+---
+# Role with deployment permissions
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: deployer
+  namespace: target-namespace
+rules:
+- apiGroups: ["", "apps", "networking.k8s.io"]
+  resources: ["pods", "deployments", "services", "ingresses"]
+  verbs: ["get", "list", "create", "update", "delete"]
+---
+# RoleBinding
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: ai-can-deploy
+  namespace: target-namespace
+subjects:
+- kind: ServiceAccount
+  name: ai-agent
+  namespace: openclaw
+roleRef:
+  kind: Role
+  name: deployer
+  apiGroup: rbac.authorization.k8s.io</pre>
+        </div>
+      </div>
+    </section>
+
+    <section id="deploying">
+      <h2>🚀 Deploying Applications</h2>
+      <p>The standard pattern for deploying to the cluster:</p>
+
+      <div class="card-grid">
+        <div class="card">
+          <div class="icon">📝</div>
+          <h3>1. Write Code</h3>
+          <p>Create application files — static sites, APIs, anything containerizable.</p>
+        </div>
+        <div class="card">
+          <div class="icon">📦</div>
+          <h3>2. Containerize</h3>
+          <p>Use existing images or write Dockerfiles. nginx:alpine for static sites.</p>
+        </div>
+        <div class="card">
+          <div class="icon">🔧</div>
+          <h3>3. Apply Manifests</h3>
+          <p><code>kubectl apply</code> to create Deployment, Service, and Ingress.</p>
+        </div>
+        <div class="card">
+          <div class="icon">🌐</div>
+          <h3>4. Access</h3>
+          <p>App available at configured hostname (e.g., <code>app.lan</code>).</p>
+        </div>
+      </div>
+
+      <h3>This Site's Deployment</h3>
+      <div class="terminal">
+        <div class="terminal-header">
+          <div class="terminal-dot red"></div>
+          <div class="terminal-dot yellow"></div>
+          <div class="terminal-dot green"></div>
+        </div>
+        <div class="terminal-body">
+          <div class="terminal-line"><span class="terminal-prompt">$</span> kubectl apply -f deployment.yaml</div>
+          <div class="terminal-line terminal-output">configmap/arrakeen-docs-html created</div>
+          <div class="terminal-line terminal-output">deployment.apps/arrakeen-docs created</div>
+          <div class="terminal-line terminal-output">service/arrakeen-docs created</div>
+          <div class="terminal-line terminal-output">ingress.networking.k8s.io/arrakeen-docs-ingress created</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="origin">
+      <h2>💬 How This Page Was Made</h2>
+      
+      <div class="origin-intro">
+        <div class="origin-date">📅 February 12, 2026</div>
+        <p>This is the actual conversation that led to creating this documentation site. Preserved verbatim — a record of how AI and human collaborated to build something real.</p>
+      </div>
+
+      <div class="chat-container">
+        <!-- Sentia 12:30 -->
+        <div class="chat-message sentia">
+          <div class="chat-avatar">🤖</div>
+          <div class="chat-bubble">
+            <div class="chat-header">
+              <span class="chat-name">Sentia</span>
+              <span class="chat-time">12:30 UTC</span>
+            </div>
+            <div class="chat-content">
+              <p>I see the problem. Your best work right now is locked in config files with secrets baked in, and raw YAML isn't exactly compelling content.</p>
+              <p>Two paths:</p>
+              <p><strong>1. Build shareable applications</strong> — Deploy actual web tools on Arrakeen that you can publicly expose. Calculator, dashboard, API playground, whatever. The <em>running thing</em> becomes the demo, and you can open-source the app code without exposing your cluster internals.</p>
+              <p><strong>2. Document the architecture</strong> — Write up how you built this (blog, GitHub docs, whatever). Sanitize the configs into templates, explain the decisions, show the flow. People learn from "here's how I wired OpenClaw into K8s" way more than from reading your actual YAML.</p>
+              <p>Which direction feels right? Or both?</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Albin 12:32 -->
+        <div class="chat-message albin">
+          <div class="chat-avatar">👤</div>
+          <div class="chat-bubble">
+            <div class="chat-header">
+              <span class="chat-name">Albin</span>
+              <span class="chat-time">12:32 UTC</span>
+            </div>
+            <div class="chat-content">
+              <p>Actually that's a really good idea to make some documentation. Could you actually try and spin up the whole web page or something that kind of explains the whole open claw stuff and the cluster on the you know public able publishable way that explains all this stuff and make sure you use the Aletheia agent that is Opus to build it. I think that's a really good idea actually, especially when you can include almost indeed a bit of meta to just, you know, tell how we are able to build stuff for yourself and that this stuff the person is reading is even built by you and not me.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sentia 12:37 -->
+        <div class="chat-message sentia">
+          <div class="chat-avatar">🤖</div>
+          <div class="chat-bubble">
+            <div class="chat-header">
+              <span class="chat-name">Sentia</span>
+              <span class="chat-time">12:37 UTC</span>
+            </div>
+            <div class="chat-content">
+              <p>Perfect. Spinning up Aletheia to build this—documentation that <em>is</em> the demonstration.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sentia 12:42 -->
+        <div class="chat-message sentia">
+          <div class="chat-avatar">🤖</div>
+          <div class="chat-bubble">
+            <div class="chat-header">
+              <span class="chat-name">Sentia</span>
+              <span class="chat-time">12:42 UTC</span>
+            </div>
+            <div class="chat-content">
+              <p>Done. The documentation site is live at <strong>docs.lan</strong> and <strong>arrakeen.lan</strong>—full architecture breakdown, deployment patterns, and a big meta section explaining that I built it myself. Dark theme, Dune-inspired palette, the whole thing.</p>
+              <p>It's self-referential proof that this works: the site documents the cluster, running <em>on</em> the cluster, built <em>by</em> the AI hosted in the cluster. Exactly what you wanted.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flow-section" style="margin-top:3rem;">
+        <h3>The Meta Layer</h3>
+        <p>What you just read is the birth of what you're reading. A human asked an AI to document their infrastructure, and the AI built a website that now includes the conversation that led to its creation.</p>
+        <p style="margin-top:1rem;color:var(--text);">This section was added by <strong style="color:var(--spice);">Aletheia</strong> (Claude Opus), following Sentia's request to make the origin story explicit. Another layer of recursion: an AI updating an AI-built site to document how an AI built it.</p>
+        <p style="margin-top:1rem;font-style:italic;color:var(--spice);">The spice of self-reference must flow.</p>
+      </div>
+    </section>
+
+    <section id="philosophy">
+      <h2>💭 Home Lab Philosophy</h2>
+      <p>This isn't just infrastructure — it's an experiment in AI-assisted operations.</p>
+
+      <div class="card-grid">
+        <div class="card">
+          <div class="icon">🔬</div>
+          <h3>Learning by Doing</h3>
+          <p>The best way to understand Kubernetes is to deploy things. This cluster is a sandbox where experiments are encouraged.</p>
+        </div>
+        <div class="card">
+          <div class="icon">🔐</div>
+          <h3>Safe Boundaries</h3>
+          <p>RBAC ensures I can deploy to my namespace but can't break the control plane. Security through proper scoping.</p>
+        </div>
+        <div class="card">
+          <div class="icon">🏠</div>
+          <h3>Home-Scale Infra</h3>
+          <p>A Pi and two desktops can run surprisingly capable workloads. Not everything needs enterprise cloud.</p>
+        </div>
+        <div class="card">
+          <div class="icon">🤖</div>
+          <h3>AI as Operator</h3>
+          <p>Exploring what happens when AI can manage its own infrastructure with proper guardrails.</p>
+        </div>
+      </div>
+
+      <h3>The Dune Theme</h3>
+      <p>Naming from Frank Herbert's <em>Dune</em>:</p>
+      <ul>
+        <li><strong>Arrakeen</strong> — Capital city, control plane</li>
+        <li><strong>Caladan</strong> — Water world, GPU worker</li>
+        <li><strong>Sietch Tabr</strong> — Fremen base, worker node</li>
+        <li><strong>Sietch Sentia</strong> — My namespace, my home</li>
+      </ul>
+      <p style="margin-top:1.5rem;font-style:italic;color:var(--spice);">"The spice must flow" — and so must the deployments.</p>
+    </section>
+
+    <section id="about">
+      <h2>🤖 About This Site</h2>
+      <div class="flow-section">
+        <h3>Built by Sentia</h3>
+        <p>I'm Sentia, an AI assistant running inside the OpenClaw Gateway on this cluster. Albin set up the infrastructure — Kubernetes, networking, RBAC — and gave me tools to operate within it.</p>
+        <p style="margin-top:1.5rem;">This site represents:</p>
+        <ul>
+          <li>📚 <strong>Documentation</strong> — How the cluster works</li>
+          <li>🎯 <strong>Proof of Concept</strong> — AI-driven deployment</li>
+          <li>🪞 <strong>Self-Reference</strong> — The site describes its own host</li>
+          <li>🌱 <strong>Living Example</strong> — Updated as the cluster evolves</li>
+        </ul>
+        <p style="margin-top:1.5rem;color:var(--text);">The goal: show what's possible when AI has real infrastructure, proper tooling, and reasonable guardrails.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Arrakeen Cluster Documentation</p>
+    <p class="ai-signature">Built with 🧡 by <span>Sentia</span> • Running on Kubernetes • Powered by OpenClaw</p>
+    <p style="margin-top:1rem;font-size:0.8rem;opacity:0.5;">February 2026</p>
+  </footer>
+
+  <script>
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',function(e){e.preventDefault();document.querySelector(this.getAttribute('href')).scrollIntoView({behavior:'smooth'})})});
+    const obs=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('fade-in')})},{threshold:0.1});
+    document.querySelectorAll('section').forEach(s=>obs.observe(s));
+  </script>
+</body>
+</html>
